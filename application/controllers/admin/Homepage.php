@@ -181,7 +181,7 @@ class Homepage extends CI_Controller {
 				$data["merchantname"] = $this->input->post("merchantname");
 				$data["merchantdesc"] = $this->input->post("merchantdesc");
 				$data["username"] = $this->input->post("username");
-				$data["password"] = md5($this->input->post("password"));
+				$this->load->helper('mg_password'); $data["password"] = mg_password_hash_for('homepage_merchant', 'password', $this->input->post("password"));
 				$data["status"] = $this->input->post("mot_status");
 				$data["datecreated"] = $this->getDatetimeNow();
 				//$ImageCount = count($_FILES['bannerimg']['name']); // web img
@@ -436,7 +436,7 @@ class Homepage extends CI_Controller {
 					if(empty($this->input->post("password"))){
 						$this->model_base->update_data($merchantid,'merchantid',$data, 'homepage_merchant');	
 					}else{
-						$data["password"] = md5($this->input->post("password"));
+						$this->load->helper('mg_password'); $data["password"] = mg_password_hash_for('homepage_merchant', 'password', $this->input->post("password"));
 						$this->model_base->update_data($merchantid,'merchantid',$data, 'homepage_merchant');	
 					}
 					

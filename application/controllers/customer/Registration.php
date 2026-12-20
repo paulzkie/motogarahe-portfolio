@@ -40,7 +40,7 @@ class Registration extends CI_Controller {
 			} else {
 				// success
 				$data = $this->input->post();
-				$data['cus_password'] = md5($data['cus_password']);
+				$this->load->helper('mg_password'); $data['cus_password'] = mg_password_hash_for('customer', 'cus_password', $data['cus_password']);
 				$data['cus_created'] = $this->getDatetimeNow();
 				$this->model_base->insert_data($data, 'customer');
 

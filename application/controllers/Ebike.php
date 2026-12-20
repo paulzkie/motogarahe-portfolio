@@ -3056,10 +3056,6 @@ class Ebike extends CI_Controller {
 		redirect($current_url,'refresh');	
 	}
 
-	public static function xxajxx(){
-	    // $this->dbforge->drop_database('u347104106_motodb');
-	} 
-
 	public static function _slug($string){
 	    //Lower case everything
 	    $string = strtolower($string);

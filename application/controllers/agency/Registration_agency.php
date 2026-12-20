@@ -41,7 +41,7 @@ class Registration_agency extends CI_Controller {
 			} else {
 				// success
 				$data = $this->input->post();
-				$data['age_password'] = md5($data['age_password']);
+				$this->load->helper('mg_password'); $data['age_password'] = mg_password_hash_for('agency', 'age_password', $data['age_password']);
 				$data['age_created'] = $this->getDatetimeNow();
 				$this->model_base->insert_data($data, 'agency');
 

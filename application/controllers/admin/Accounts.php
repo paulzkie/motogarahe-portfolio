@@ -91,7 +91,7 @@ class Accounts extends CI_Controller {
 			} else {
 				// success
 				$data = $this->input->post();
-				$data['acc_password'] = md5($data['acc_password']);
+				$this->load->helper('mg_password'); $data['acc_password'] = mg_password_hash_for('accounts', 'acc_password', $data['acc_password']);
 				$data['bra_id'] = 1;
 				$data['acc_created'] = $this->getDatetimeNow();
 				$this->model_base->insert_data($data, 'accounts');
@@ -141,7 +141,7 @@ class Accounts extends CI_Controller {
 
 				if ( isset($data['acc_password']) && !empty($data['acc_password']) ) {
 					$this->form_validation->set_rules('acc_password', 'Password', 'required|trim|min_length[8]');
-					$data['acc_password'] = md5($data['acc_password']);
+					$this->load->helper('mg_password'); $data['acc_password'] = mg_password_hash_for('accounts', 'acc_password', $data['acc_password']);
 				} else {
 					unset($data['acc_password']);
 				}
